@@ -97,23 +97,25 @@ const miniGameEngine = new MiniGameEngine(sound, (score, starsEarned) => {
 
 function bindModeBtn(el: Element | null, fn: () => void): void {
   if (!el) return;
-  let lastTouch = 0;
-  el.addEventListener(
-    'touchstart',
-    (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      lastTouch = performance.now();
-      sound.unlock();
-      fn();
-    },
-    { passive: false }
-  );
+  let lastPointerDownAt = 0;
   el.addEventListener('pointerdown', (e) => {
-    if ((e as PointerEvent).pointerType === 'touch' && performance.now() - lastTouch < 450) return;
+    const pe = e as PointerEvent;
+    if (pe.pointerType === 'mouse' && pe.button !== 0) return;
+    e.preventDefault();
     e.stopPropagation();
+    lastPointerDownAt = performance.now();
     sound.unlock();
     fn();
+  });
+  el.addEventListener('click', (e) => {
+    const me = e as MouseEvent;
+    if (me.detail === 0 && performance.now() - lastPointerDownAt > 500) {
+      sound.unlock();
+      fn();
+      return;
+    }
+    e.preventDefault();
+    e.stopPropagation();
   });
 }
 

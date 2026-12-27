@@ -58,7 +58,6 @@ export class InputHandler {
   private canvas: HTMLCanvasElement;
   private getTransform: () => CanvasTransform;
   private callbacks: InputCallbacks;
-  private lastTouchTimestamp = 0;
 
   constructor(
     canvas: HTMLCanvasElement,
@@ -69,31 +68,15 @@ export class InputHandler {
     this.getTransform = getTransform;
     this.callbacks = callbacks;
 
-    this.canvas.addEventListener('touchstart', this.handleTouchStart, { passive: false });
+    // Single pointerdown listener supports true multi-touch (one event per pointerId)
+    // without double-firing alongside touchstart on mobile browsers.
     this.canvas.addEventListener('pointerdown', this.handlePointerDown);
     this.canvas.addEventListener('pointermove', this.handlePointerMove);
   }
 
-  private handleTouchStart = (e: TouchEvent): void => {
-    e.preventDefault();
-    this.lastTouchTimestamp = performance.now();
-    this.callbacks.onFirstInteraction();
-    const rect = this.canvas.getBoundingClientRect();
-    const transform = this.getTransform();
-
-    // Multi-touch support: process EVERY simultaneous finger touch!
-    for (let i = 0; i < e.changedTouches.length; i++) {
-      const touch = e.changedTouches[i];
-      const pt = screenToLogical(touch.clientX, touch.clientY, rect, transform);
-      this.callbacks.onTapLogical(pt.x, pt.y);
-    }
-  };
-
   private handlePointerDown = (e: PointerEvent): void => {
-    // Avoid double-handling touch events already handled by touchstart
-    if (e.pointerType === 'touch' && performance.now() - this.lastTouchTimestamp < 450) {
-      return;
-    }
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    e.preventDefault();
     this.callbacks.onFirstInteraction();
     const rect = this.canvas.getBoundingClientRect();
     const pt = screenToLogical(e.clientX, e.clientY, rect, this.getTransform());
@@ -108,7 +91,6 @@ export class InputHandler {
   };
 
   public destroy(): void {
-    this.canvas.removeEventListener('touchstart', this.handleTouchStart);
     this.canvas.removeEventListener('pointerdown', this.handlePointerDown);
     this.canvas.removeEventListener('pointermove', this.handlePointerMove);
   }

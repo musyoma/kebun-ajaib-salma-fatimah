@@ -40,21 +40,22 @@ export class HUD {
   }
 
   private bindTap(el: HTMLElement, handler: () => void): void {
-    let lastTouch = 0;
-    el.addEventListener(
-      'touchstart',
-      (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        lastTouch = performance.now();
-        handler();
-      },
-      { passive: false }
-    );
+    let lastPointerDownAt = 0;
     el.addEventListener('pointerdown', (e) => {
-      if (e.pointerType === 'touch' && performance.now() - lastTouch < 450) return;
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      e.preventDefault();
       e.stopPropagation();
+      lastPointerDownAt = performance.now();
       handler();
+    });
+    el.addEventListener('click', (e) => {
+      // Allow keyboard activation (Enter/Space) while preventing double-fire after pointerdown
+      if (e.detail === 0 && performance.now() - lastPointerDownAt > 500) {
+        handler();
+        return;
+      }
+      e.preventDefault();
+      e.stopPropagation();
     });
   }
 
