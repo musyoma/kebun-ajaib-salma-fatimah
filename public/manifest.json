@@ -1,0 +1,32 @@
+{
+  "name": "Kebun Ajaib Salma & Fatimah",
+  "short_name": "Kebun Ajaib",
+  "description": "Game kebun 2D cozy co-op kakak-adik touchscreen-first tanpa kekerasan, bisa dimainkan offline di tablet!",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#FFF6E5",
+  "theme_color": "#8D5B3E",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#F4A261" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Kebun Ajaib" />
+    <title>Kebun Ajaib Salma &amp; Fatimah</title>
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="Kebun Ajaib Salma &amp; Fatimah"></canvas>
+      <div id="hud-layer" class="hidden"></div>
+      <div id="screen-layer"></div>
+      <div id="rotate-hint" role="dialog" aria-label="Saran orientasi layar">
+        <div class="rotate-card">
+          <div class="rotate-icon">📱↻</div>
+          <h2>Putar Tablet ke Mendatar ya!</h2>
+          <p>Kebun Ajaib paling seru dimainkan dalam posisi mendatar (landscape) untuk Salma &amp; Fatimah.</p>
+          <button id="dismiss-rotate-btn" class="wood-btn wood-btn-primary" type="button">
+            Tetap Main Di Sini
+          </button>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
