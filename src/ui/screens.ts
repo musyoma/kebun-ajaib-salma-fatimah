@@ -1,4 +1,5 @@
 import { getLevelById, getLevelsByWorld, STICKER_HATS, WORLDS } from '../levels/levelData';
+import { APP_VERSION, CHANGELOG_ENTRIES } from '../levels/changelogData';
 import { HOME_EXTRA_CATALOG, ROOF_COLOR_CATALOG } from '../levels/decorData';
 import { PLANT_CONFIGS, PLANT_ORDER } from '../entities/plant';
 import { drawHomePreview } from '../renderer/backgroundRenderer';
@@ -107,6 +108,9 @@ export class Screens {
             </button>
           </div>
         </div>
+        <button id="title-version-btn" class="title-version-btn" type="button" aria-label="Lihat catatan pembaruan">
+          ${APP_VERSION} · 📋 Pembaruan
+        </button>
       </div>
     `;
 
@@ -142,6 +146,50 @@ export class Screens {
     this.root.querySelector('#btn-open-collection')?.addEventListener('click', () => {
       this.cb.onButtonSound();
       this.cb.onOpenCollection();
+    });
+    this.root.querySelector('#title-version-btn')?.addEventListener('click', () => {
+      this.cb.onButtonSound();
+      this.showChangelog(save);
+    });
+  }
+
+  public showChangelog(save: SaveData): void {
+    this.stopDecorPreviewLoop();
+    this.root.classList.remove('hidden');
+
+    const entriesHtml = CHANGELOG_ENTRIES.map(
+      (entry, idx) => `
+      <div class="changelog-entry ${idx === 0 ? 'is-latest' : ''}">
+        <div class="changelog-entry-header">
+          <span class="changelog-ver">${entry.version}</span>
+          <span class="changelog-title">${entry.title}</span>
+          <span class="changelog-date">${entry.date}</span>
+        </div>
+        <ul class="changelog-list">
+          ${entry.items.map((item) => `<li>${item}</li>`).join('')}
+        </ul>
+      </div>
+    `
+    ).join('');
+
+    this.root.innerHTML = `
+      <div class="screen-overlay screen-modal">
+        <div class="board-panel wood-panel changelog-panel">
+          <div class="board-header">
+            <button id="btn-close-changelog" class="wood-btn wood-btn-small" type="button">⬅ Tutup</button>
+            <h2>📋 Catatan Pembaruan (${APP_VERSION})</h2>
+            <span class="bank-pill">Terbaru</span>
+          </div>
+          <div class="changelog-scroll">
+            ${entriesHtml}
+          </div>
+        </div>
+      </div>
+    `;
+
+    this.root.querySelector('#btn-close-changelog')?.addEventListener('click', () => {
+      this.cb.onButtonSound();
+      this.showTitle(save);
     });
   }
 

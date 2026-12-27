@@ -309,8 +309,7 @@ export class HUD {
         : `<div class="rainbow-main-row"><span class="rainbow-emoji">🌈</span><span class="rainbow-title">Hujan Pelangi</span></div><span class="rainbow-sub">Ketuk!</span>`;
     }
 
-    // Boss HP Bar update
-    const bossActive = Boolean(snap.boss && snap.boss.active);
+    // Boss HP Bar update (positioned cleanly BELOW the 4x7 garden grid!)
     if (snap.boss && snap.boss.active) {
       this.bossBarWrapEl.classList.remove('hidden');
       this.bossTitleEl.textContent = `👑 ${snap.boss.name}`;
@@ -334,8 +333,7 @@ export class HUD {
       this.bossBarWrapEl.classList.add('hidden');
     }
 
-    // Hint banner
-    this.hintBannerEl.classList.toggle('below-boss', bossActive);
+    // Hint banner (always stays cleanly below top wooden HUD, above the 4x7 grid)
     if (snap.hintText) {
       this.hintBannerEl.textContent = snap.hintText;
       this.hintBannerEl.classList.remove('hidden');
